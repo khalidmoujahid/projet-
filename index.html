@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système d'Inscription - Université Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header id="mainHeader">
+            <div class="university-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Université Excellence</h1>
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <button id="showInscription" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Nouvelle Inscription
+                </button>
+                <button id="showLogin" class="btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+            </div>
+        </header>
+
+        <div id="loginSection" class="section">
+            <div class="login-container">
+                <div class="form-header">
+                    <h2>Connexion</h2>
+                    <p>Accédez à votre compte</p>
+                </div>
+                
+                <div class="login-options">
+                    <div class="login-option active" id="studentLoginOption">
+                        <i class="fas fa-user-graduate"></i>
+                        <h4>Étudiant</h4>
+                    </div>
+                    <div class="login-option" id="adminLoginOption">
+                        <i class="fas fa-user-shield"></i>
+                        <h4>Administrateur</h4>
+                    </div>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginId" id="loginLabel">ID Étudiant</label>
+                        <input type="text" id="loginId" name="loginId" required placeholder="Votre ID étudiant">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" name="loginPassword" required placeholder="Votre mot de passe">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p>Nouvel étudiant? <a href="#" id="inscriptionLink">Inscrivez-vous ici</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="inscriptionSection" class="form-container">
+            <div class="university-section">
+                <h2>Inscription Étudiants 2025</h2>
+                <p>Rejoignez notre communauté universitaire d'excellence</p>
+                <div style="margin-top: 30px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="margin-right: 15px; color: var(--university-gold);"></i>
+                        <span>Programmes académiques diversifiés</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="margin-right: 15px; color: var(--university-gold);"></i>
+                        <span>Encadrement personnalisé</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-header">
+                    <h2>Formulaire d'Inscription</h2>
+                    <p>Remplissez les informations requises</p>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-step active">1</div>
+                    <div class="progress-step">2</div>
+                    <div class="progress-step">3</div>
+                    <div class="progress-step">4</div>
+                </div>
+                
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Inscription réussie! Votre numéro: <strong id="studentId"></strong>
+                </div>
+                
+                <form id="registrationForm" enctype="multipart/form-data">
+                    <div class="form-step active" id="step1">
+                        <h3>Informations Personnelles</h3>
+                        <div class="form-group">
+                            <label for="nom">Nom <span class="required">*</span></label>
+                            <input type="text" id="nom" name="nom" required>
+                            <div class="error-message" id="nomError">Veuillez entrer votre nom</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prenom">Prénom <span class="required">*</span></label>
+                            <input type="text" id="prenom" name="prenom" required>
+                            <div class="error-message" id="prenomError">Veuillez entrer votre prénom</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date_naissance">Date de naissance <span class="required">*</span></label>
+                            <input type="date" id="date_naissance" name="date_naissance" required>
+                            <div class="error-message" id="dateNaissanceError">Veuillez entrer votre date de naissance</div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev" disabled>Précédent</button>
+                            <button type="button" class="btn btn-next" id="next1">Suivant</button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step2">
+                        <h3>Informations de Contact</h3>
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message" id="emailError">Veuillez entrer un email valide</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telephone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" name="telephone" required>
+                            <div class="error-message" id="telephoneError">Veuillez entrer votre numéro de téléphone</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="adresse">Adresse</label>
+                            <textarea id="adresse" name="adresse" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ville">Ville</label>
+                            <select id="ville" name="ville">
+                                <option value="">Sélectionnez une ville</option>
+                                <option value="rabat">Rabat</option>
+                                <option value="tanger">Tanger</option>
+                                <option value="errachidia">Errachidia</option>
+                                <option value="ouarzazate">Ouarzazate</option>
+                                <option value="tinghir">Tinghir</option>
+                                <option value="ouajda">Ouajda</option>
+                                <option value="fes">Fès</option>
+                                <option value="marrakech">Marrakech</option>
+                                <option value="agadir">Agadir</option>
+                                <option value="casablanca">Casablanca</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev" id="prev2">Précédent</button>
+                            <button type="button" class="btn btn-next" id="next2">Suivant</button>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="step3">
+                        <h3>Informations Académiques</h3>
+                        <div class="form-group">
+                            <label for="filiere">Filière choisie <span class="required">*</span></label>
+                            <select id="filiere" name="filiere" required>
+                                <option value="">Sélectionnez une filière</option>
+                                <option value="informatique">Informatique</option>
+                                <option value="gestion">Gestion</option>
+                                <option value="cybersecurite">Cybersécurité</option>
+                                <option value="droit">Droit</option>
+                                <option value="comptabilite">Comptabilité</option>
+                                <option value="ingenierie">Ingénierie</option>
+                            </select>
+                            <div class="error-message" id="filiereError">Veuillez sélectionner une filière</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="niveau">Niveau d'études <span class="required">*</span></label>
+                            <select id="niveau" name="niveau" required>
+                                <option value="">Sélectionnez un niveau</option>
+                                <option value="bac">Bac</option>
+                                <option value="doug">DOUG</option>
+                                <option value="licence">Licence</option>
+                                <option value="master1">Master 1</option>
+                                <option value="master2">Master 2</option>
+                            </select>
+                            <div class="error-message" id="niveauError">Veuillez sélectionner un niveau</div>
+                        </div>
+
+                    <div class="form-step" id="step4">
+                        <h3>Finalisation</h3>
+                        <div class="form-group">
+                            <label for="password">Mot de passe <span class="required">*</span></label>
+                            <input type="password" id="password" name="password" required>
+                            <div class="error-message" id="passwordError">Le mot de passe doit contenir au moins 8 caractères</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirmer le mot de passe <span class="required">*</span></label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                            <div class="error-message" id="confirmPasswordError">Les mots de passe ne correspondent pas</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="checkbox" id="conditions" name="conditions" required>
+                            <label for="conditions">J'accepte les conditions <span class="required">*</span></label>
+                            <div class="error-message" id="conditionsError">Vous devez accepter les conditions</div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev" id="prev4">Précédent</button>
+                            <button type="submit" class="btn btn-submit" id="submitBtn">Soumettre l'Inscription</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="adminSection" class="section">
+            <div class="admin-header">
+                <h2>Interface Administrateur</h2>
+                <div class="user-info" style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                    <span>Connecté en tant qu'Administrateur</span>
+                    <button class="btn btn-danger" id="adminLogout">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-tab="students">Gestion des Étudiants</div>
+                <div class="admin-tab" data-tab="pending">Demandes en Attente</div>
+                <div class="admin-tab" data-tab="stats">Statistiques</div>
+            </div>
+
+            <div id="studentsTab" class="admin-content active">
+                <div class="admin-actions">
+                    <button class="btn btn-add" id="showAddStudentModal">
+                        <i class="fas fa-plus"></i> Ajouter un Étudiant
+                    </button>
+                    <button class="btn btn-primary" id="exportStudentsData">
+                        <i class="fas fa-download"></i> Exporter les données
+                    </button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="adminSearchInput" placeholder="Rechercher un étudiant...">
+                    <button class="btn btn-primary" id="searchStudentsBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select class="filter-select" id="filiereFilter">
+                        <option value="">Toutes les filières</option>
+                        <option value="informatique">Informatique</option>
+                        <option value="gestion">Gestion</option>
+                        <option value="cybersecurite">Cybersécurité</option>
+                        <option value="droit">Droit</option>
+                        <option value="comptabilite">Comptabilité</option>
+                        <option value="ingenierie">Ingénierie</option>
+                    </select>
+                    
+                    <select class="filter-select" id="niveauFilter">
+                        <option value="">Tous les niveaux</option>
+                        <option value="bac">Bac</option>
+                        <option value="doug">DOUG</option>
+                        <option value="licence">Licence</option>
+                        <option value="master1">Master 1</option>
+                        <option value="master2">Master 2</option>
+                    </select>
+                    
+                    <select class="filter-select" id="statusFilter">
+                        <option value="">Tous les statuts</option>
+                        <option value="pending">En attente</option>
+                        <option value="approved">Approuvé</option>
+                        <option value="rejected">Rejeté</option>
+                    </select>
+                    
+                    <select class="filter-select" id="villeFilter">
+                        <option value="">Toutes les villes</option>
+                        <option value="rabat">Rabat</option>
+                        <option value="tanger">Tanger</option>
+                        <option value="errachidia">Errachidia</option>
+                        <option value="ouarzazate">Ouarzazate</option>
+                        <option value="tinghir">Tinghir</option>
+                        <option value="ouajda">Ouajda</option>
+                        <option value="fes">Fès</option>
+                        <option value="marrakech">Marrakech</option>
+                        <option value="agadir">Agadir</option>
+                        <option value="casablanca">Casablanca</option>
+                    </select>
+                </div>
+                
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom & Prénom</th>
+                            <th>Email</th>
+                            <th>Filière</th>
+                            <th>Niveau</th>
+                            <th>Ville</th>
+                            <th>Date Inscription</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminStudentsTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pendingTab" class="admin-content">
+                <div class="pending-requests" id="pendingRequests">
+                </div>
+            </div>
+
+            <div id="statsTab" class="admin-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 style="color: var(--university-blue); font-size: 2rem;" id="totalStudents">0</h3>
+                        <p>Total Étudiants</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 style="color: var(--success-color); font-size: 2rem;" id="approvedStudents">0</h3>
+                        <p>Inscriptions Approuvées</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 style="color: var(--warning-color); font-size: 2rem;" id="pendingStudents">0</h3>
+                        <p>En Attente</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 style="color: var(--primary-color); font-size: 2rem;" id="rejectedStudents">0</h3>
+                        <p>Rejetées</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container" style="margin-top: 30px;">
+                    <canvas id="studentsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentSection" class="section">
+            <div class="admin-header">
+                <h2>Espace Étudiant</h2>
+                <div class="user-info" style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                    <span id="studentWelcome">Bienvenue, Étudiant!</span>
+                    <button class="btn btn-danger" id="studentLogout">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+            
+            <div class="student-dashboard">
+                <div class="profile-card">
+                    <h3>Mon Profil</h3>
+                    <div class="profile-info" id="studentProfileInfo">
+                    </div>
+                    <div class="student-actions">
+                        <button class="btn btn-primary" id="editStudentProfile">
+                            <i class="fas fa-edit"></i> Modifier mon profil
+                        </button>
+                        <button class="btn btn-secondary" id="viewDocuments">
+                            <i class="fas fa-file-pdf"></i> Voir mes documents
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>Informations Académiques</h3>
+                    <div class="profile-info" id="studentAcademicInfo">
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>Statut de l'Inscription</h3>
+                    <div class="profile-info" id="studentStatusInfo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="studentDetailsModal" class="modal">
+        <div class="modal-content student-details-modal">
+            <div class="modal-header">
+                <h3 id="studentDetailsTitle">Détails de l'Étudiant</h3>
+                <button class="close-modal" id="closeStudentDetailsModal">&times;</button>
+            </div>
+            
+            <div id="studentDetailsContent">
+            </div>
+            
+            <div class="verification-actions" id="verificationActions">
+                <button class="btn btn-success" id="approveStudentBtn">
+                    <i class="fas fa-check"></i> Approuver
+                </button>
+                <button class="btn btn-danger" id="rejectStudentBtn">
+                    <i class="fas fa-times"></i> Rejeter
+                </button>
+                <button class="btn btn-secondary" id="closeDetailsModalBtn">
+                    <i class="fas fa-times"></i> Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Ajouter un Étudiant</h3>
+                <button class="close-modal" id="closeAddStudentModal">&times;</button>
+            </div>
+            <form id="addStudentForm">
+                <div class="form-group">
+                    <label for="addNom">Nom <span class="required">*</span></label>
+                    <input type="text" id="addNom" name="addNom" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addPrenom">Prénom <span class="required">*</span></label>
+                    <input type="text" id="addPrenom" name="addPrenom" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addEmail">Email <span class="required">*</span></label>
+                    <input type="email" id="addEmail" name="addEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addTelephone">Téléphone <span class="required">*</span></label>
+                    <input type="tel" id="addTelephone" name="addTelephone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addFiliere">Filière <span class="required">*</span></label>
+                    <select id="addFiliere" name="addFiliere" required>
+                        <option value="">Sélectionnez une filière</option>
+                        <option value="informatique">Informatique</option>
+                        <option value="gestion">Gestion</option>
+                        <option value="cybersecurite">Cybersécurité</option>
+                        <option value="droit">Droit</option>
+                        <option value="comptabilite">Comptabilité</option>
+                        <option value="ingenierie">Ingénierie</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addNiveau">Niveau <span class="required">*</span></label>
+                    <select id="addNiveau" name="addNiveau" required>
+                        <option value="">Sélectionnez un niveau</option>
+                        <option value="bac">Bac</option>
+                        <option value="doug">DOUG</option>
+                        <option value="licence">Licence</option>
+                        <option value="master1">Master 1</option>
+                        <option value="master2">Master 2</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="addVille">Ville</label>
+                    <select id="addVille" name="addVille">
+                        <option value="">Sélectionnez une ville</option>
+                        <option value="rabat">Rabat</option>
+                        <option value="tanger">Tanger</option>
+                        <option value="errachidia">Errachidia</option>
+                        <option value="ouarzazate">Ouarzazate</option>
+                        <option value="tinghir">Tinghir</option>
+                        <option value="ouajda">Ouajda</option>
+                        <option value="fes">Fès</option>
+                        <option value="marrakech">Marrakech</option>
+                        <option value="agadir">Agadir</option>
+                        <option value="casablanca">Casablanca</option>
+                    </select>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="cancelAddStudent">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="studentDocumentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mes Documents</h3>
+                <button class="close-modal" id="closeDocumentsModal">&times;</button>
+            </div>
+            <div class="documents-list" id="documentsList">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
